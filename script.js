@@ -1,0 +1,12 @@
+// Troque os caminhos das fotografias em assets.js; não é necessário editar este arquivo.
+document.querySelectorAll('[data-image]').forEach(el=>{const k=el.dataset.image;if(window.SITE_IMAGES?.[k])el.src=window.SITE_IMAGES[k];});
+const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.header nav');
+menu.addEventListener('click',()=>{let o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'×':'☰';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false');}));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filters .active').classList.remove('active');b.classList.add('active');document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hide',b.dataset.filter!=='all'&&t.dataset.kind!==b.dataset.filter));}));
+const viewer=document.getElementById('viewer');
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{let i=t.querySelector('img');viewer.querySelector('img').src=i.src;viewer.querySelector('img').alt=i.alt;viewer.querySelector('p').textContent=t.dataset.title;viewer.classList.add('open');}));
+function closeViewer(){viewer.classList.remove('open');}viewer.querySelector('button').addEventListener('click',closeViewer);viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+const ideas=['Crie uma textura na argila usando folhas, sementes ou tecidos.','Escolha três cores da natureza e transforme-as em uma composição.','Dê uma nova vida a um objeto que iria para o descarte.','Modele uma pequena escultura inspirada em uma lembrança feliz.','Experimente marcar a argila com rendas, folhas ou pequenos objetos.','Observe uma flor e transforme suas formas em um desenho.','Misture duas técnicas e descubra o resultado.'];let last=-1;
+function shareIdea(){let t=document.getElementById('idea').textContent;document.getElementById('share').href='https://wa.me/5511989696001?text='+encodeURIComponent('Oi, Vick! Minha inspiração criativa: '+t);}
+document.getElementById('another').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*ideas.length)}while(n===last);last=n;document.getElementById('idea').textContent=ideas[n];shareIdea();});shareIdea();
